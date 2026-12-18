@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratório de Algoritmos Clássicos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <div class="logo">
+        <span class="logo-icone">⚙️</span>
+        <div>
+          <h1>AlgoLab</h1>
+          <p>Explorando Algoritmos Clássicos</p>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <button class="nav-btn active" data-page="inicio">Início</button>
+        <button class="nav-btn" data-page="fibonacci">Fibonacci</button>
+        <button class="nav-btn" data-page="primo">Números Primos</button>
+        <button class="nav-btn" data-page="bubblesort">Bubble Sort</button>
+        <button class="nav-btn" data-page="historico">Histórico</button>
+        <button class="nav-btn" data-page="sobre">Sobre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <!-- PÁGINA INICIAL -->
+    <section id="page-inicio" class="page active">
+      <div class="hero">
+        <h2>Aprenda algoritmos clássicos de forma visual e interativa</h2>
+        <p>
+          Esta aplicação foi desenvolvida para ajudar estudantes a compreender a lógica
+          por trás de algoritmos clássicos. Escolha um algoritmo, teste entradas, veja o
+          passo a passo visual e consulte seu histórico salvo no navegador.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <h3>1. Sequência de Fibonacci</h3>
+          <p>Descubra o n-ésimo termo da sequência onde cada número é a soma dos dois anteriores.</p>
+          <button class="btn-primario" onclick="navegarPara('fibonacci')">Abrir Fibonacci</button>
+        </article>
+
+        <article class="card">
+          <h3>2. Números Primos</h3>
+          <p>Verifique se um número inteiro é primo analisando seus divisores passo a passo.</p>
+          <button class="btn-primario" onclick="navegarPara('primo')">Abrir Números Primos</button>
+        </article>
+
+        <article class="card">
+          <h3>3. Bubble Sort</h3>
+          <p>Visualize como uma lista desordenada é organizada através de comparações e trocas.</p>
+          <button class="btn-primario" onclick="navegarPara('bubblesort')">Abrir Bubble Sort</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- PÁGINA FIBONACCI -->
+    <section id="page-fibonacci" class="page">
+      <h2>Sequência de Fibonacci</h2>
+      <p class="descricao">
+        A sequência começa com <strong>0</strong> e <strong>1</strong>. A partir do terceiro termo,
+        cada número é a soma dos dois anteriores (0, 1, 1, 2, 3, 5, 8...).
+      </p>
+
+      <div class="painel">
+        <form id="form-fibonacci" class="formulario" novalidate>
+          <label for="input-fib">Digite um número inteiro (n ≥ 0, máximo 50):</label>
+          <div class="input-grupo">
+            <input type="number" id="input-fib" placeholder="Ex: 7" min="0" max="50" />
+            <button type="submit" class="btn-primario">Calcular</button>
+          </div>
+          <div class="exemplos">
+            <span>Exemplos rápidos:</span>
+            <button type="button" class="btn-exemplo" onclick="carregarExemploFib(0)">n = 0</button>
+            <button type="button" class="btn-exemplo" onclick="carregarExemploFib(6)">n = 6</button>
+            <button type="button" class="btn-exemplo" onclick="carregarExemploFib(10)">n = 10</button>
+          </div>
+          <p id="erro-fib" class="mensagem-erro" role="alert"></p>
+        </form>
+
+        <div id="resultado-fib" class="resultado-box hidden"></div>
+        <div id="passos-fib" class="passos-box hidden"></div>
+      </div>
+
+      <div class="codigo-box">
+        <h3>Implementação em JavaScript</h3>
+        <pre><code>function fibonacci(n) {
+  if (n === 0) return 0;
+  if (n === 1) return 1;
+  let anterior = 0, atual = 1;
+  for (let i = 2; i <= n; i++) {
+    const proximo = anterior + atual;
+    anterior = atual;
+    atual = proximo;
+  }
+  return atual;
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- PÁGINA NÚMEROS PRIMOS -->
+    <section id="page-primo" class="page">
+      <h2>Números Primos</h2>
+      <p class="descricao">
+        Um número primo é um inteiro maior que 1 que só possui dois divisores:
+        <strong>1</strong> e <strong>ele mesmo</strong>.
+      </p>
+
+      <div class="painel">
+        <form id="form-primo" class="formulario" novalidate>
+          <label for="input-primo">Digite um número inteiro (n ≥ 0):</label>
+          <div class="input-grupo">
+            <input type="number" id="input-primo" placeholder="Ex: 17" min="0" />
+            <button type="submit" class="btn-primario">Calcular</button>
+          </div>
+          <div class="exemplos">
+            <span>Exemplos rápidos:</span>
+            <button type="button" class="btn-exemplo" onclick="carregarExemploPrimo(1)">n = 1</button>
+            <button type="button" class="btn-exemplo" onclick="carregarExemploPrimo(17)">n = 17</button>
+            <button type="button" class="btn-exemplo" onclick="carregarExemploPrimo(24)">n = 24</button>
+          </div>
+          <p id="erro-primo" class="mensagem-erro" role="alert"></p>
+        </form>
+
+        <div id="resultado-primo" class="resultado-box hidden"></div>
+        <div id="passos-primo" class="passos-box hidden"></div>
+      </div>
+
+      <div class="codigo-box">
+        <h3>Implementação em JavaScript</h3>
+        <pre><code>function ehPrimo(n) {
+  if (n <= 1) return false;
+  if (n <= 3) return true;
+  if (n % 2 === 0 || n % 3 === 0) return false;
+  for (let i = 5; i * i <= n; i += 6) {
+    if (n % i === 0 || n % (i + 2) === 0) return false;
+  }
+  return true;
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- PÁGINA BUBBLE SORT -->
+    <section id="page-bubblesort" class="page">
+      <h2>Ordenação: Bubble Sort</h2>
+      <p class="descricao">
+        O Bubble Sort percorre a lista várias vezes, comparando elementos vizinhos e
+        trocando-os de posição quando estão fora de ordem, até que tudo fique ordenado.
+      </p>
+
+      <div class="painel">
+        <form id="form-bubble" class="formulario" novalidate>
+          <label for="input-bubble">Digite números separados por vírgula:</label>
+          <div class="input-grupo">
+            <input type="text" id="input-bubble" placeholder="Ex: 5, 2, 9, 1, 5, 6" />
+            <button type="submit" class="btn-primario">Calcular</button>
+          </div>
+          <div class="exemplos">
+            <span>Exemplos rápidos:</span>
+            <button type="button" class="btn-exemplo" onclick="carregarExemploBubble('5, 2, 9, 1, 6')">[5, 2, 9, 1, 6]</button>
+            <button type="button" class="btn-exemplo" onclick="carregarExemploBubble('30, 10, 40, 20')">[30, 10, 40, 20]</button>
+            <button type="button" class="btn-exemplo" onclick="carregarExemploBubble('9, 7, 5, 3, 1')">Invertido</button>
+          </div>
+          <p id="erro-bubble" class="mensagem-erro" role="alert"></p>
+        </form>
+
+        <div id="resultado-bubble" class="resultado-box hidden"></div>
+        <div id="passos-bubble" class="passos-box hidden"></div>
+      </div>
+
+      <div class="codigo-box">
+        <h3>Implementação em JavaScript</h3>
+        <pre><code>function bubbleSort(arr) {
+  const lista = [...arr];
+  const n = lista.length;
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = 0; j < n - 1 - i; j++) {
+      if (lista[j] > lista[j + 1]) {
+        [lista[j], lista[j + 1]] = [lista[j + 1], lista[j]];
+      }
+    }
+  }
+  return lista;
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- PÁGINA HISTÓRICO -->
+    <section id="page-historico" class="page">
+      <div class="historico-topo">
+        <div>
+          <h2>Histórico de Execuções</h2>
+          <p class="descricao">As últimas 15 execuções ficam salvas no navegador via LocalStorage.</p>
+        </div>
+        <button id="btn-limpar-historico" class="btn-perigo">Limpar histórico</button>
+      </div>
+      <div id="lista-historico" class="historico-lista"></div>
+    </section>
+
+    <!-- PÁGINA SOBRE -->
+    <section id="page-sobre" class="page">
+      <h2>Sobre o Projeto</h2>
+      <div class="card">
+        <h3>Superatividade SENAI — Explorando Algoritmos Clássicos com JavaScript</h3>
+        <p><strong>Integrantes da dupla:</strong> Marcos De Bortoli e Charles Moura</p>
+        <p><strong>Turma / Curso:</strong> QUA.2026.030 — Programador Full-Stack</p>
+        <p><strong>Unidade Curricular:</strong> Senai: CETEC-PALMAS</p>
+        <p><strong>Professor(a):</strong> Eduardo Baranowski </p>
+        <p><strong>Objetivo:</strong> Construir uma aplicação web responsiva e didática que permita testar, visualizar passo a passo e registrar execuções de algoritmos clássicos.</p>
+        <p><strong>Tecnologias utilizadas:</strong> HTML5, CSS3 (Flexbox/Grid e animações), JavaScript puro (ES6+) e Web Storage API (LocalStorage).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>AlgoLab • Projeto acadêmico desenvolvido em HTML, CSS e JavaScript puro.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
